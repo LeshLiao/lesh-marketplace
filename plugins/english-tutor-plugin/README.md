@@ -14,7 +14,7 @@ claude plugin install english-tutor-plugin@lesh-marketplace
 Then give Claude Code the API key of the deployed MCP server. `.mcp.json` expands `${ENGLISH_PRACTICE_API_KEY}`, so put it in `~/.claude/settings.json` (not in git):
 
 ```json
-{ "env": { "ENGLISH_PRACTICE_API_KEY": "<API_KEY from /srv/english-tutor/.env on the server>" } }
+{ "env": { "ENGLISH_PRACTICE_API_KEY": "<API_KEY from /home/ubuntu/sourceCode/english-tutor/.env on the server>" } }
 ```
 
 Restart Claude Code. `/mcp` should show `plugin:english-tutor-plugin:english-practice` connected. Tool names carry the plugin prefix: `mcp__plugin_english-tutor-plugin_english-practice__save_sentence` etc.

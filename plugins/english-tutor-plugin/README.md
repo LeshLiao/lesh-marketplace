@@ -54,10 +54,11 @@ claude plugin update english-tutor-plugin@lesh-marketplace
 | `/english-tutor-plugin:english-check <sentence>` | Calls `list_error_types` and `get_recent_mistakes`, finds and classifies every mistake (reusing existing category names), saves the sentence with `save_sentence` (`source: skill`; correct sentences are saved too, with no errors), replies in a fixed 原句 / 修正 / 說明 / 錯誤 format, and flags error types the user repeated recently（最近第 N 次）. |
 | `/english-tutor-plugin:english-stats [period]` | Calls `get_error_stats` (optionally for "this week", "last 30 days", …) and shows a table of error types, counts and one latest example each, plus a one-line focus suggestion. |
 | `/english-tutor-plugin:english-review [error_type] [count]` | Calls `search_sentences`, shows a few past wrong sentences for the user to rewrite, then grades the rewrites against the stored corrections. |
+| `/english-tutor-plugin:english-new <word>` | Explains a new vocabulary word (part of speech + 繁體中文 meaning), writes two very simple example sentences with translations, and saves it with `save_vocabulary`. Saved words appear on the dashboard's 單字 page (`/vocabulary`); saving the same word again updates it. |
 
 Checking rules shared by the hook and the skills: only real grammar, spelling and word-choice mistakes are reported; **capitalization is never checked** (lowercase `i` or a lowercase sentence start is left as-is and not counted as an error). **The hook also never checks punctuation** (a missing comma or final period is left as-is); the `english-check` skill still reports punctuation mistakes.
 
-MCP tools used (all prefixed `mcp__plugin_english-tutor-plugin_english-practice__`): `list_error_types`, `save_sentence`, `get_error_stats`, `search_sentences`, `get_recent_mistakes`. `dismiss_sentence` is called directly when the user says a record was a false positive; no skill is needed.
+MCP tools used (all prefixed `mcp__plugin_english-tutor-plugin_english-practice__`): `list_error_types`, `save_sentence`, `get_error_stats`, `search_sentences`, `get_recent_mistakes`, `save_vocabulary`. `search_vocabulary` lists saved words on request, and `dismiss_sentence` is called directly when the user says a record was a false positive; no skill is needed.
 
 ## Layout
 
@@ -71,12 +72,14 @@ english-tutor-plugin/
 ├── skills/
 │   ├── english-check/SKILL.md
 │   ├── english-stats/SKILL.md
-│   └── english-review/SKILL.md
+│   ├── english-review/SKILL.md
+│   └── english-new/SKILL.md
 └── README.md
 ```
 
 ## Changelog
 
+- **1.2.6** (2026-12-05): new skill `english-new` for learning a vocabulary word (two simple example sentences, saved with `save_vocabulary`). Requires an english-tutor deployment with the vocabulary tools.
 - **1.2.4** (2026-11-15): the `UserPromptSubmit` hook no longer saves correct sentences; only sentences with at least one mistake are stored.
 - **1.2.3** (2026-11-15): the `UserPromptSubmit` hook no longer checks punctuation (only grammar, spelling and word choice).
 - **1.2.2** (2026-11-15): hook prompt and `english-check` never flag capitalization; `english-review` grades rewrites case-insensitively.

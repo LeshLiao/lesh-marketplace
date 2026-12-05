@@ -25,6 +25,21 @@ If you still have a project-level `english-practice` server registered (`claude 
 
 `hooks/hooks.json` registers `hooks/check_english.py` on `UserPromptSubmit`. For every prompt that looks like an English sentence (4–300 words, no CJK, no code, no secrets, not a `/` or `!` command) it spawns a background `claude -p` that checks the sentence and saves it with `source = hook` **only when it contains at least one mistake** (correct sentences are not saved by the hook; the `english-check` skill still saves them), and prints a one-line `✨ English hook: analysing in background: …` notice. Logs go to `~/.claude/english-tutor-hook/logs/` (override with `ENGLISH_HOOK_LOG_DIR`). It never blocks the conversation.
 
+Each run's outcome is written to `logs/last-run.json`. When a run fails for a technical reason (not logged in, MCP server unreachable, rate limit, non-zero exit), the next `✨` notice adds a `⚠ previous run failed: …` line pointing at the child log, so a silent failure is visible in the conversation.
+
+### Background login (recommended)
+
+The background `claude -p` is a separate detached process: it cannot reuse the interactive session's in-memory login and has to read and refresh the stored credentials itself. On a stale access token, a rotated refresh token, or a locked macOS Keychain it fails with "not logged in" while the chat keeps working. Give it its own long-lived token instead, once per machine:
+
+```bash
+claude setup-token                                   # prints a long-lived OAuth token (needs a Claude subscription)
+mkdir -p ~/.claude/english-tutor-hook
+printf '%s' '<token>' > ~/.claude/english-tutor-hook/token
+chmod 600 ~/.claude/english-tutor-hook/token
+```
+
+When that file exists the hook passes its content to the child as `CLAUDE_CODE_OAUTH_TOKEN` (only for the background run; your interactive login is untouched). Without the file the child uses the normal session login as before. Override the path with `ENGLISH_HOOK_TOKEN_FILE`. The child log header shows which one was used (`auth: token file` or `auth: session login`).
+
 ## Update
 
 ```bash

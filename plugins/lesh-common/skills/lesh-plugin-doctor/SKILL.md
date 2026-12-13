@@ -1,6 +1,6 @@
 ---
 name: lesh-plugin-doctor
-description: Check that installed Claude Code plugins are fully set up (API keys and tokens set, MCP servers connected and logged in, other setup steps done) and tell the user how to fix what is missing. If the user does not say which plugin, ask with a multi-select popup menu. Invoke with /lesh-plugin-doctor [plugin name | all].
+description: Check that the installed lesh-marketplace plugins are fully set up (API keys and tokens set, MCP servers connected and logged in, other setup steps done) and tell the user how to fix what is missing. If the user does not say which plugin, ask with a multi-select popup menu. Invoke with /lesh-plugin-doctor [plugin name | all].
 triggers:
   - plugin doctor
   - check plugin setup
@@ -14,23 +14,23 @@ allowed-tools:
 
 # Plugin doctor
 
-Check whether the user's installed plugins have everything they need to work: API keys, tokens, MCP logins and other setup steps. Report what is missing and how to fix it. This skill only reads; it never changes anything.
+Check whether the user's installed `lesh-marketplace` plugins have everything they need to work: API keys, tokens, MCP logins and other setup steps. Report what is missing and how to fix it. This skill only reads; it never changes anything.
 
-## Step 1 — List the installed plugins
+## Step 1 — List the installed lesh-marketplace plugins
 
 ```bash
 claude plugin list --json | jq -r '.[]
-  | select(.id | test("@(builtin|synced)$") | not)
+  | select(.id | endswith("@lesh-marketplace"))
   | .id as $id
   | ([.. | strings | scan("\\$\\{([A-Za-z_][A-Za-z0-9_]*)")[]] | unique | join(" ")) as $vars
   | "\($id)\t\(.version)\t\(.enabled)\t\(.installPath)\t\($vars)"'
 ```
 
-Each line is: `id`, `version`, `enabled`, `installPath`, and the environment variables the plugin's MCP config refers to (as `${NAME}`). Entries ending in `@builtin` or `@synced` are not marketplace plugins and are skipped.
+Each line is: `id`, `version`, `enabled`, `installPath`, and the environment variables the plugin's MCP config refers to (as `${NAME}`). Only plugins from `lesh-marketplace` are listed. Every other plugin (built-in, synced, or from another marketplace) is out of scope: do not check it, do not offer it in the menu, and do not mention it in the report, even if the user has it installed.
 
 ## Step 2 — Choose which plugin to check
 
-- If the user named a plugin (a full id, or a part of the name such as `english`), check that one. If they said `all`, check every plugin from step 1.
+- If the user named a plugin (a full id, or a part of the name such as `english`), check that one. If the name matches no plugin from step 1, say it is not a `lesh-marketplace` plugin and stop. If they said `all`, check every plugin from step 1.
 - If they did not say, do not guess. Use the **AskUserQuestion** tool with one **multi-select** question (`multiSelect: true`), so the user can tick several plugins at once, for example the first and the third. Its options are:
   1. `All plugins` — check every installed plugin
   2. one option per installed plugin, labelled with its name (the part of the id before `@`)

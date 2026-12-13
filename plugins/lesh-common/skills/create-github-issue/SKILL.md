@@ -13,7 +13,7 @@ triggers:
 
 Create a GitHub issue that is short but genuinely useful: before writing anything, you MUST investigate the problem in the codebase, understand the root cause, and figure out the solution direction. The issue body should read like it was written by someone who already knows where the bug lives.
 
-All GitHub access goes through the **github MCP server** shipped with this plugin (tools named `mcp__plugin_lesh-common-plugin_github__*`; load them with ToolSearch if they are deferred). Do NOT use the `gh` CLI. If the github MCP server is not connected, stop and tell the user to set `GITHUB_PERSONAL_ACCESS_TOKEN` in `~/.claude/settings.json` (see the plugin README) and restart; do not fall back to another way of creating the issue.
+All GitHub access goes through the **github MCP server** shipped with this plugin (tools named `mcp__plugin_lesh-common_github__*`; load them with ToolSearch if they are deferred). Do NOT use the `gh` CLI. If the github MCP server is not connected, stop and tell the user to set `GITHUB_PERSONAL_ACCESS_TOKEN` in `~/.claude/settings.json` (see the plugin README) and restart; do not fall back to another way of creating the issue.
 
 ## Step 1 — Determine the target repo
 

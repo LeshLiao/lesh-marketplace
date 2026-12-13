@@ -4,20 +4,20 @@ Plugins:
 
 | Plugin | Current version |
 |---|---|
-| lesh-common-plugin | **1.9.0** |
-| english-tutor-plugin | **1.2.6** |
+| lesh-common | **1.10.0** |
+| english-tutor | **1.3.0** |
 
 ## Install plugin
 
-### lesh-common-plugin
+### lesh-common
 
 ```bash
 claude plugin marketplace add LeshLiao/lesh-marketplace
 # install
-claude plugin install lesh-common-plugin@lesh-marketplace
+claude plugin install lesh-common@lesh-marketplace
 # update
 claude plugin marketplace update lesh-marketplace
-claude plugin update lesh-common-plugin@lesh-marketplace
+claude plugin update lesh-common@lesh-marketplace
 # restart claude code
 ```
 
@@ -29,15 +29,15 @@ claude plugin update lesh-common-plugin@lesh-marketplace
   ```
 - `note-to-heptabase` needs a local clone of `LeshLiao/heptabase-assets` with SSH push access (for images).
 
-### english-tutor-plugin
+### english-tutor
 
 ```bash
 claude plugin marketplace add LeshLiao/lesh-marketplace
 # install
-claude plugin install english-tutor-plugin@lesh-marketplace
+claude plugin install english-tutor@lesh-marketplace
 # update
 claude plugin marketplace update lesh-marketplace
-claude plugin update english-tutor-plugin@lesh-marketplace
+claude plugin update english-tutor@lesh-marketplace
 # restart claude code
 ```
 

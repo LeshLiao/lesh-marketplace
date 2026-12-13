@@ -8,13 +8,13 @@
   },
   "plugins": [
     {
-      "name": "lesh-common-plugin",
-      "source": "./plugins/lesh-common-plugin",
+      "name": "lesh-common",
+      "source": "./plugins/lesh-common",
       "description": "Personal skills, agents and MCP config"
     },
     {
-      "name": "english-tutor-plugin",
-      "source": "./plugins/english-tutor-plugin",
+      "name": "english-tutor",
+      "source": "./plugins/english-tutor",
       "description": "Skills for the english-tutor project (needs the english-practice MCP server)"
     }
   ]

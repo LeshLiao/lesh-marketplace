@@ -1,4 +1,4 @@
-# lesh-common-plugin
+# lesh-common
 
 Personal Claude Code plugin by Lesh Liao. Bundles everyday skills, one agent, and three MCP servers (Heptabase, Context7, GitHub).
 
@@ -6,7 +6,7 @@ Personal Claude Code plugin by Lesh Liao. Bundles everyday skills, one agent, an
 
 ```bash
 claude plugin marketplace add LeshLiao/lesh-marketplace
-claude plugin install lesh-common-plugin@lesh-marketplace
+claude plugin install lesh-common@lesh-marketplace
 ```
 
 # After install:
@@ -20,11 +20,11 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 
 | Command | What it does |
 |---|---|
-| `/lesh-common-plugin:create-github-issue <problem>` | Investigates the problem in the codebase first (root cause + solution), then creates a concise GitHub issue. Asks which repo via popup menu if not specified. |
-| `/lesh-common-plugin:git-simple-commit` | Reads the git diff and commits with a simple English message: one line for small changes, up to three lines for larger ones. |
-| `/lesh-common-plugin:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
-| `/lesh-common-plugin:update-lesh-installed-plugins` | Refreshes all marketplaces and updates every installed plugin to its latest version, then reminds you to type `/reload-plugins`. Slash-command only. |
-| `/lesh-common-plugin:taichung-weather-call-agent` | Manually runs the `taichung-weather` agent in a forked context. Slash-command only; the model never auto-invokes it. |
+| `/lesh-common:create-github-issue <problem>` | Investigates the problem in the codebase first (root cause + solution), then creates a concise GitHub issue. Asks which repo via popup menu if not specified. |
+| `/lesh-common:git-simple-commit` | Reads the git diff and commits with a simple English message: one line for small changes, up to three lines for larger ones. |
+| `/lesh-common:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
+| `/lesh-common:update-lesh-installed-plugins` | Refreshes all marketplaces and updates every installed plugin to its latest version, then reminds you to type `/reload-plugins`. Slash-command only. |
+| `/lesh-common:taichung-weather-call-agent` | Manually runs the `taichung-weather` agent in a forked context. Slash-command only; the model never auto-invokes it. |
 
 ### Agent
 
@@ -48,7 +48,7 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 ## Layout
 
 ```
-lesh-common-plugin/
+lesh-common/
 ├── .claude-plugin/plugin.json   # manifest (name, version, author)
 ├── .mcp.json                    # heptabase + context7 + github MCP servers
 ├── agents/taichung-weather.md
@@ -86,7 +86,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
    git init -b main
    printf '.DS_Store\n' > .gitignore
    git add .
-   git commit -m "Initial marketplace: lesh-common-plugin 1.2.0"
+   git commit -m "Initial marketplace: lesh-common 1.2.0"
    ```
 
 3. Connect the remote and push. This machine reaches the LeshLiao account through the SSH alias `github_Lesh`, so use that host instead of `github.com`:
@@ -100,7 +100,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
    ```bash
    claude plugin marketplace add LeshLiao/lesh-marketplace
-   claude plugin install lesh-common-plugin@lesh-marketplace
+   claude plugin install lesh-common@lesh-marketplace
    ```
 
    If the repo is private, `claude plugin marketplace add` needs git access to it. Because the SSH alias is not `github.com`, use the explicit SSH URL instead:
@@ -109,7 +109,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
    claude plugin marketplace add git@github_Lesh:LeshLiao/lesh-marketplace.git
    ```
 
-5. Restart Claude Code. Check with `/plugin` that lesh-common-plugin is listed and enabled.
+5. Restart Claude Code. Check with `/plugin` that lesh-common is listed and enabled.
 
 ### Publishing an update
 
@@ -120,7 +120,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
    cd ~/sourceCode/marketplace/lesh-marketplace
    claude plugin validate .
    git add .
-   git commit -m "lesh-common-plugin 1.x.0: <what changed>"
+   git commit -m "lesh-common 1.x.0: <what changed>"
    git push
    ```
 
@@ -128,11 +128,12 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
    ```bash
    claude plugin marketplace update lesh-marketplace
-   claude plugin update lesh-common-plugin@lesh-marketplace
+   claude plugin update lesh-common@lesh-marketplace
    ```
 
 ## Changelog
 
+- **1.10.0** (2026-12-13): renamed the plugin from `lesh-common-plugin` to `lesh-common`. Skills are now invoked as `/lesh-common:<skill>` and the install ID is `lesh-common@lesh-marketplace`; uninstall the old plugin and install the new one.
 - **1.9.0** (2026-12-13): added `update-lesh-installed-plugins` skill: refreshes all marketplaces, updates every installed plugin to its latest version, and reminds you to run `/reload-plugins`.
 - **1.8.0** (2026-12-13): merged `git-commit-one-line` and `git-commit-three-bullet-point` into one skill, `git-simple-commit`: one line for a simple change, up to three lines when the diff has several distinct changes.
 - **1.7.0** (2026-12-13): `create-github-issue` now uses the github MCP server (`search_issues`, `list_label`, `issue_write`) instead of the `gh` CLI; `gh` is no longer needed. The github MCP server now authenticates with `${GITHUB_PERSONAL_ACCESS_TOKEN}` from `~/.claude/settings.json`.

@@ -1,6 +1,6 @@
 {
-  "name": "lesh-common-plugin",
-  "version": "1.9.0",
+  "name": "lesh-common",
+  "version": "1.10.0",
   "description": "Personal skills, agents and MCP config",
   "author": {
     "name": "Lesh Liao"

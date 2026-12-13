@@ -1,10 +1,10 @@
 ---
 name: english-new
 version: 1.0.0
-description: Learn a new English vocabulary word. Explains the word, writes two very simple example sentences that show how to use it, and saves it to the vocabulary list via the english-practice MCP server. Invoke with /english-tutor-plugin:english-new <word>, e.g. /english-new tunnel.
+description: Learn a new English vocabulary word. Explains the word, writes two very simple example sentences that show how to use it, and saves it to the vocabulary list via the english-practice MCP server. Invoke with /english-tutor:english-new <word>, e.g. /english-new tunnel.
 argument-hint: <new word or short phrase>
 allowed-tools:
-  - mcp__plugin_english-tutor-plugin_english-practice__save_vocabulary
+  - mcp__plugin_english-tutor_english-practice__save_vocabulary
 ---
 
 # english-new

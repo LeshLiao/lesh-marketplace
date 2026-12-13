@@ -1,6 +1,6 @@
 ---
 name: lesh-plugin-doctor
-description: Check that installed Claude Code plugins are fully set up (API keys and tokens set, MCP servers connected and logged in, other setup steps done) and tell the user how to fix what is missing. If the user does not say which plugin, ask with a popup menu. Invoke with /lesh-plugin-doctor [plugin name | all].
+description: Check that installed Claude Code plugins are fully set up (API keys and tokens set, MCP servers connected and logged in, other setup steps done) and tell the user how to fix what is missing. If the user does not say which plugin, ask with a multi-select popup menu. Invoke with /lesh-plugin-doctor [plugin name | all].
 triggers:
   - plugin doctor
   - check plugin setup
@@ -31,9 +31,11 @@ Each line is: `id`, `version`, `enabled`, `installPath`, and the environment var
 ## Step 2 — Choose which plugin to check
 
 - If the user named a plugin (a full id, or a part of the name such as `english`), check that one. If they said `all`, check every plugin from step 1.
-- If they did not say, do not guess. Use the **AskUserQuestion** tool with one single-select question whose options are:
+- If they did not say, do not guess. Use the **AskUserQuestion** tool with one **multi-select** question (`multiSelect: true`), so the user can tick several plugins at once, for example the first and the third. Its options are:
   1. `All plugins` — check every installed plugin
   2. one option per installed plugin, labelled with its name (the part of the id before `@`)
+
+  Check every plugin the user ticked. If `All plugins` is among the ticked options, check all of them, whatever else is ticked.
 
   The menu holds at most four options. If more than three plugins are installed, list `All plugins` plus the first three, and say in the question that any other plugin name can be typed in.
 - If only one plugin is installed, skip the menu and check it.
@@ -64,7 +66,7 @@ Also look for `${NAME}` references outside the MCP config, and check those names
 grep -rhoE '\$\{[A-Za-z_][A-Za-z0-9_]*\}' "<installPath>/hooks" "<installPath>/.mcp.json" 2>/dev/null | sort -u
 ```
 
-Ignore `${CLAUDE_PLUGIN_ROOT}` and other `CLAUDE_*` names: Claude Code fills those in itself.
+Ignore every name that starts with `CLAUDE_` (such as the plugin root variable): Claude Code fills those in itself.
 
 ### 3c. MCP servers
 

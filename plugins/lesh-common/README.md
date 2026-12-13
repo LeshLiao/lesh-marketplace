@@ -24,7 +24,7 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 | `/lesh-common:git-simple-commit` | Reads the git diff and commits with a simple English message: one line for small changes, up to three lines for larger ones. |
 | `/lesh-common:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
 | `/lesh-common:update-lesh-installed-plugins` | Refreshes all marketplaces and updates every installed plugin to its latest version, then reminds you to type `/reload-plugins`. Slash-command only. |
-| `/lesh-common:lesh-plugin-doctor [plugin \| all]` | Checks that installed plugins are fully set up: API keys and tokens set, MCP servers connected and logged in, other README setup steps done. Shows a popup menu if no plugin is named. Read-only; never prints key values. |
+| `/lesh-common:lesh-plugin-doctor [plugin \| all]` | Checks that installed plugins are fully set up: API keys and tokens set, MCP servers connected and logged in, other README setup steps done. Shows a multi-select popup menu if no plugin is named. Read-only; never prints key values. |
 | `/lesh-common:taichung-weather-call-agent` | Manually runs the `taichung-weather` agent in a forked context. Slash-command only; the model never auto-invokes it. |
 
 ### Agent
@@ -136,6 +136,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.11.1** (2026-12-13): `lesh-plugin-doctor` menu is now multi-select, so several plugins can be checked in one run; fixed the plugin root variable being expanded inside the skill text.
 - **1.11.0** (2026-12-13): added `lesh-plugin-doctor` skill: checks that installed plugins have their API keys, tokens and MCP logins set up, and says how to fix what is missing. Asks which plugin with a popup menu if not specified.
 - **1.10.0** (2026-12-13): renamed the plugin from `lesh-common-plugin` to `lesh-common`. Skills are now invoked as `/lesh-common:<skill>` and the install ID is `lesh-common@lesh-marketplace`; uninstall the old plugin and install the new one.
 - **1.9.0** (2026-12-13): added `update-lesh-installed-plugins` skill: refreshes all marketplaces, updates every installed plugin to its latest version, and reminds you to run `/reload-plugins`.

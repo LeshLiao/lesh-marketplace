@@ -21,8 +21,7 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 | Command | What it does |
 |---|---|
 | `/lesh-common-plugin:create-github-issue <problem>` | Investigates the problem in the codebase first (root cause + solution), then creates a concise GitHub issue. Asks which repo via popup menu if not specified. |
-| `/lesh-common-plugin:git-commit-one-line` | Reads the git diff and commits with a concise one-line English message. |
-| `/lesh-common-plugin:git-commit-three-bullet-point` | Reads the git diff and commits with a three-bullet English message. |
+| `/lesh-common-plugin:git-simple-commit` | Reads the git diff and commits with a simple English message: one line for small changes, up to three lines for larger ones. |
 | `/lesh-common-plugin:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
 | `/lesh-common-plugin:taichung-weather-call-agent` | Manually runs the `taichung-weather` agent in a forked context. Slash-command only; the model never auto-invokes it. |
 
@@ -54,8 +53,7 @@ lesh-common-plugin/
 ├── agents/taichung-weather.md
 ├── skills/
 │   ├── create-github-issue/SKILL.md
-│   ├── git-commit-one-line/SKILL.md
-│   ├── git-commit-three-bullet-point/SKILL.md
+│   ├── git-simple-commit/SKILL.md
 │   ├── note-to-heptabase/SKILL.md
 │   └── taichung-weather-call-agent/SKILL.md
 └── README.md
@@ -134,6 +132,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.8.0** (2026-12-13): merged `git-commit-one-line` and `git-commit-three-bullet-point` into one skill, `git-simple-commit`: one line for a simple change, up to three lines when the diff has several distinct changes.
 - **1.7.0** (2026-12-13): `create-github-issue` now uses the github MCP server (`search_issues`, `list_label`, `issue_write`) instead of the `gh` CLI; `gh` is no longer needed. The github MCP server now authenticates with `${GITHUB_PERSONAL_ACCESS_TOKEN}` from `~/.claude/settings.json`.
 - **1.6.0** (2026-10-18): `note-to-heptabase` now applies every matching existing tag, embeds images self-hosted in the `heptabase-assets` GitHub repo (so links never rot) with an image-source caption, and uploads images the user drags or pastes into Claude Code.
 - **1.5.1** (2026-09-23): `git-commit-one-line` and `git-commit-three-bullet-point` no longer add AI attribution (no `Co-Authored-By` trailer); commit messages stay clean.

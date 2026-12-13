@@ -39,7 +39,11 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
   ```bash
   open -a "Microsoft Edge" "<auth url>"
   ```
-- **github**: `https://api.githubcopilot.com/mcp/` (HTTP). Official GitHub MCP server — repos, issues, PRs, code search, etc. On first use run `/mcp` and complete the GitHub OAuth login.
+- **github**: `https://api.githubcopilot.com/mcp/` (HTTP). Official GitHub MCP server — repos, issues, PRs, code search, etc. Needed by `create-github-issue`. Authenticates with a personal access token (the `/mcp` OAuth login does not work for this server): create one at https://github.com/settings/tokens (classic: `repo` scope; fine-grained: Issues read/write, Contents read, Metadata read) and add it to `~/.claude/settings.json` (not in git):
+
+  ```json
+  { "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "<your token>" } }
+  ```
 
 ## Layout
 
@@ -130,6 +134,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.7.0** (2026-12-13): `create-github-issue` now uses the github MCP server (`search_issues`, `list_label`, `issue_write`) instead of the `gh` CLI; `gh` is no longer needed. The github MCP server now authenticates with `${GITHUB_PERSONAL_ACCESS_TOKEN}` from `~/.claude/settings.json`.
 - **1.6.0** (2026-10-18): `note-to-heptabase` now applies every matching existing tag, embeds images self-hosted in the `heptabase-assets` GitHub repo (so links never rot) with an image-source caption, and uploads images the user drags or pastes into Claude Code.
 - **1.5.1** (2026-09-23): `git-commit-one-line` and `git-commit-three-bullet-point` no longer add AI attribution (no `Co-Authored-By` trailer); commit messages stay clean.
 - **1.5.0** (2026-09-20): added `create-github-issue` skill (investigate first, popup repo menu, concise issue via `gh`).

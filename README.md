@@ -4,7 +4,7 @@ Plugins:
 
 | Plugin | Current version |
 |---|---|
-| lesh-common-plugin | **1.6.0** |
+| lesh-common-plugin | **1.7.0** |
 | english-tutor-plugin | **1.2.6** |
 
 ## Install plugin
@@ -21,8 +21,12 @@ claude plugin update lesh-common-plugin@lesh-marketplace
 # restart claude code
 ```
 
-- Run `/mcp` and complete the OAuth login for `heptabase` and `github`.
-- `create-github-issue` needs the `gh` CLI, logged in with `gh auth login`.
+- Run `/mcp` and complete the OAuth login for `heptabase`.
+- For the `github` MCP (needed by `create-github-issue`), create a token at https://github.com/settings/tokens and add it to `~/.claude/settings.json`:
+
+  ```json
+  { "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "<your token>" } }
+  ```
 - `note-to-heptabase` needs a local clone of `LeshLiao/heptabase-assets` with SSH push access (for images).
 
 ### english-tutor-plugin

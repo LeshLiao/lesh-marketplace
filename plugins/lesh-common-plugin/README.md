@@ -23,6 +23,7 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 | `/lesh-common-plugin:create-github-issue <problem>` | Investigates the problem in the codebase first (root cause + solution), then creates a concise GitHub issue. Asks which repo via popup menu if not specified. |
 | `/lesh-common-plugin:git-simple-commit` | Reads the git diff and commits with a simple English message: one line for small changes, up to three lines for larger ones. |
 | `/lesh-common-plugin:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
+| `/lesh-common-plugin:update-lesh-installed-plugins` | Refreshes all marketplaces and updates every installed plugin to its latest version, then reminds you to type `/reload-plugins`. Slash-command only. |
 | `/lesh-common-plugin:taichung-weather-call-agent` | Manually runs the `taichung-weather` agent in a forked context. Slash-command only; the model never auto-invokes it. |
 
 ### Agent
@@ -132,6 +133,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.9.0** (2026-12-13): added `update-lesh-installed-plugins` skill: refreshes all marketplaces, updates every installed plugin to its latest version, and reminds you to run `/reload-plugins`.
 - **1.8.0** (2026-12-13): merged `git-commit-one-line` and `git-commit-three-bullet-point` into one skill, `git-simple-commit`: one line for a simple change, up to three lines when the diff has several distinct changes.
 - **1.7.0** (2026-12-13): `create-github-issue` now uses the github MCP server (`search_issues`, `list_label`, `issue_write`) instead of the `gh` CLI; `gh` is no longer needed. The github MCP server now authenticates with `${GITHUB_PERSONAL_ACCESS_TOKEN}` from `~/.claude/settings.json`.
 - **1.6.0** (2026-10-18): `note-to-heptabase` now applies every matching existing tag, embeds images self-hosted in the `heptabase-assets` GitHub repo (so links never rot) with an image-source caption, and uploads images the user drags or pastes into Claude Code.

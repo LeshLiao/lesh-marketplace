@@ -1,7 +1,7 @@
 ---
 name: proj-version-update
-version: 1.1.0
-description: Keep a visible version number and a hidden last-updated time on the homepage of a web project, and install a standing rule so the version is bumped whenever the code changes. In a monorepo it tracks one version per component folder and shows all of them in the bubble. First run sets the project up; later runs bump the version. Invoke with /proj-version-update [component] [version], e.g. /proj-version-update v2.0.0 or /proj-version-update backend v2.0.0.
+version: 1.2.0
+description: Keep a visible version number and a hidden last-updated time on the homepage of a web project, and install a standing rule so the version is bumped whenever the code changes. In a monorepo it tracks two versions, the web component and the backend, gives the backend a version API, and shows both in the bubble. First run sets the project up; later runs bump the version. Invoke with /proj-version-update [component] [version], e.g. /proj-version-update v2.0.0 or /proj-version-update backend v2.0.0.
 triggers:
   - proj version update
   - bump project version
@@ -15,16 +15,23 @@ allowed-tools:
   - Glob
 ---
 
-Keeps a visible version number and a hidden last-updated timestamp on the homepage of a web project, and installs a standing rule so the version is bumped whenever the code changes. In a monorepo it tracks one version per component folder and shows all of them in the bubble.
+Keeps a visible version number and a hidden last-updated timestamp on the homepage of a web project, and installs a standing rule so the version is bumped whenever the code changes. In a monorepo it tracks two versions, the web component and the backend, gives the backend a version API, and shows both in the bubble.
 
 If the user passed a version as the argument (for example `v2.0.0`, or `backend v2.0.0` in a monorepo), that is the version to use. Otherwise follow the default rules below.
 
 ## 1. Work out the project layout
 
 - **Single project**: the repository is one web project. There is one version.
-- **Monorepo**: the repository root holds several component folders, each its own project (it has its own `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml` or similar), for example `frontend`, `backend`, `mcp-server`. Each component has its own version and its own last-updated time. A component's name is its folder name, exactly as written on disk.
+- **Monorepo**: the repository root holds several component folders, each its own project (it has its own `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml` or similar), for example `frontend`, `backend`, `mcp-server`.
 
-In a monorepo, the **web component** is the folder that contains the homepage. If more than one folder serves a web page, ask the user which one carries the badge.
+In a monorepo, only two components are versioned. Each is named by its folder name, exactly as written on disk:
+
+- The **web component**: the folder that contains the homepage, e.g. `frontend`.
+- The **backend component**: the folder with the HTTP API the web component calls, e.g. `backend`.
+
+If more than one folder could be the web component or the backend, ask the user which one to use. If there is no backend folder, treat the repository as a single project.
+
+Every other folder (for example `mcp-server`, `scripts`, `infrastructure`) is not versioned: it gets no version, no line in the bubble, no version file and no endpoint, and changes inside it bump nothing.
 
 ## 2. Check whether the project is already set up
 
@@ -38,6 +45,8 @@ Search for both before changing anything.
 - Both exist: go to step 4.
 - Only one exists: create the missing one (step 3a or 3b) and do not duplicate the other.
 - Neither exists: do step 3.
+
+In a monorepo that is already set up, also check the backend for its `version.json` and version API (step 3c) and the live lookup in the web component (step 3d), and add whatever is missing.
 
 ## 3. First-time setup
 
@@ -64,14 +73,16 @@ Monorepo (fill in the real folder names):
 
 <!-- proj-version-update -->
 ## Version rule
-- Components: `frontend` (web component), `backend`, `mcp-server`. Each has its own version and last-updated time.
-- All versions live in the `#proj-version` element on the homepage in `frontend`: the badge text is the web component's version, and `data-updated` holds one line per component in the form `<folder>: <version>  <time>` (two spaces before the time, no parentheses).
-- Whenever a task changes a component's code, bump that component's version once at the end of the task (not once per file edit) and set its last-updated time to the current local date and time. Leave the other components' lines untouched.
-- Editing the `#proj-version` element to record another component's version is not a change to the web component and does not bump it.
+- Versioned components: `frontend` (web) and `backend`. Each has its own version and last-updated time. No other folder is versioned.
+- `frontend`: its version is the text of the `#proj-version` element on the homepage.
+- `backend`: its version lives in `backend/version.json` and is served at `GET /api/v1/version`. The same values are copied into the `backend` line in the `data-updated` attribute of `#proj-version`.
+- Lines in `data-updated` have the form `<folder>: <version>  <time>` (two spaces before the time, no parentheses).
+- Whenever a task changes code in `frontend` or `backend`, bump that component's version once at the end of the task (not once per file edit) and set its last-updated time to the current local date and time. Update every place that version is stored. Leave the other component untouched.
+- Editing the `#proj-version` element to record the backend's version is not a change to `frontend` and does not bump it.
+- Changes in any other folder bump nothing.
 - Default bump: add 1 to the last number, with no carry-over. v1.0.9 -> v1.0.10 -> v1.0.11.
 - If the user names a version for a component (for example backend v2.0.0), use exactly that version.
 - Changes to documentation or comments alone do not bump a version.
-- When a new component folder is added, add a line for it.
 ```
 
 ### 3b. Add the version badge to the homepage
@@ -89,21 +100,20 @@ Insert the badge immediately to the right of the title text:
 Bubble content, stored in `data-updated`:
 
 - **Single project**: the last-updated time only, e.g. `2026-12-24 16:57`.
-- **Monorepo**: one line per component in the form `<folder>: <version>  <time>`, with exactly two spaces between the version and the time and no parentheses. The web component comes first, then the others in alphabetical order, left-aligned:
+- **Monorepo**: two lines in the form `<folder>: <version>  <time>`, with exactly two spaces between the version and the time and no parentheses. The web component comes first, then the backend, left-aligned:
 
 ```
 frontend: v1.0.11  2026-12-24 16:57
 backend: v2.0.9  2026-12-24 16:57
-mcp-server: v1.0.1  2026-12-24 16:50
 ```
 
 Reference implementation for plain HTML (monorepo shown; a single project has just the time in `data-updated`). Adapt it to the project's stack (JSX, Vue, Tailwind, etc.) and keep `id="proj-version"` and `data-updated`.
 
-Lines are separated by a real line break: write `&#10;` in an HTML attribute, and `\n` inside a JSX or template string. Keep `white-space: pre` so the two spaces and the line breaks are shown as written.
+Lines are separated by a real line break: write `&#10;` in an HTML attribute, and `\n` inside a JSX or template string. Keep `white-space: pre` so the two spaces and the line break are shown as written.
 
 ```html
 <h1>My Site <span id="proj-version" tabindex="0"
-  data-updated="frontend: v1.0.11  2026-12-24 16:57&#10;backend: v2.0.9  2026-12-24 16:57&#10;mcp-server: v1.0.1  2026-12-24 16:50">v1.0.11</span></h1>
+  data-updated="frontend: v1.0.11  2026-12-24 16:57&#10;backend: v2.0.9  2026-12-24 16:57">v1.0.11</span></h1>
 
 <style>
   #proj-version { position: relative; margin-left: 6px; font-size: 11px; font-weight: normal;
@@ -122,17 +132,64 @@ Lines are separated by a real line break: write `&#10;` in an HTML attribute, an
 
 If the title uses flex layout, use `align-items: baseline` on the container instead of `vertical-align`. If the bubble would be cut off at the top of the page, show it below the badge instead (`top: 100%` and `margin-top` in place of `bottom` and `margin-bottom`).
 
+### 3c. Monorepo only: version file and version API for the backend
+
+**Version file.** Create `version.json` in the backend folder. This file is the source of truth for the backend's version:
+
+```json
+{ "name": "backend", "version": "v2.0.9", "updated": "2026-12-24 16:57" }
+```
+
+Make sure the file ships with the service (included in the build output, Docker image or deploy package).
+
+**Version API.** Add `GET /api/v1/version` to the backend. It returns the contents of `version.json` as JSON with status 200, needs no authentication, and returns nothing else (no environment details, commit hashes, dependency lists or secrets). Read the file once at startup. Write the route in the framework and style the backend already uses, next to its existing routes. If the route already exists, leave it alone and only make sure it returns these three fields.
+
+**Cross-origin.** If the web component calls the backend on a different origin, allow `GET` on this one route from the web component's origin, using the backend's existing CORS setup.
+
+### 3d. Monorepo only: show the live backend version in the bubble
+
+The backend line written in `data-updated` is the fallback. When the bubble is first opened, the page asks the backend for its real version and replaces that line.
+
+- Build the URL from the web component's existing API base URL configuration; do not hard-code a host.
+- If the call fails, times out, or returns something unexpected, keep the static line. Never show an error in the bubble.
+
+Reference implementation, to adapt to the project's stack (`backend` is the backend's folder name, and the fetch URL must use the project's API base URL):
+
+```html
+<script>
+  const badge = document.getElementById('proj-version');
+  let loaded = false;
+  async function loadBackendVersion() {
+    if (loaded) return;
+    loaded = true;
+    try {
+      const res = await fetch('/api/v1/version', { signal: AbortSignal.timeout(3000) });
+      if (!res.ok) return;
+      const v = await res.json();
+      if (!v.version || !v.updated) return;
+      badge.dataset.updated = badge.dataset.updated.split('\n')
+        .map(line => line.startsWith('backend:') ? `backend: ${v.version}  ${v.updated}` : line)
+        .join('\n');
+    } catch {}
+  }
+  ['mouseenter', 'focus', 'click'].forEach(ev => badge.addEventListener(ev, loadBackendVersion));
+</script>
+```
+
 After first-time setup the badge already shows the starting versions and the current time, so skip step 4 and go to step 5.
 
 ## 4. Update the version (project already set up)
 
-1. Read the current values from `#proj-version` (badge text and `data-updated`).
+1. Read the current values: the badge text and `data-updated` in `#proj-version`, and in a monorepo the backend's `version.json`. If `version.json` and the backend's badge line disagree, `version.json` wins.
 2. Decide what to bump:
    - Single project: the one version.
-   - Monorepo: the components the user named; otherwise the components whose code changed in this task (check with `git status` / `git diff --stat` when the repository uses git). If that is still unclear, ask the user. Never bump a component that did not change.
+   - Monorepo: the component the user named (web or backend); otherwise whichever of the two had code changes in this task (check with `git status` / `git diff --stat` when the repository uses git). If that is still unclear, ask the user. Never bump a component that did not change, and never bump anything for changes in other folders.
 3. Work out each new version: the one the user named, otherwise last number + 1 with no carry-over (v1.0.9 -> v1.0.10).
-4. Get the current time from the system clock (`date "+%Y-%m-%d %H:%M"`); never guess it. Only the bumped components get the new time.
-5. Update `data-updated`, and update the badge text only if the web project's own version changed. In a monorepo, if a component folder has no line yet, add one. If existing lines use an older format (time in parentheses), rewrite them to the current format. Change nothing else on the page.
+4. Get the current time from the system clock (`date "+%Y-%m-%d %H:%M"`); never guess it. Only the bumped component gets the new time.
+5. Write the new values everywhere they are stored:
+   - Web project or web component: the badge text and its line (or the time) in `data-updated`.
+   - Backend: its `version.json` and its line in `data-updated`.
+6. If `data-updated` has lines in an older format (time in parentheses) rewrite them to the current format, and remove lines for folders that are not versioned. Change nothing else on the page.
 
 ## 5. Report
 
@@ -144,12 +201,11 @@ Single project (use the project's folder name):
 my-site: v1.0.11  2026-12-24 16:57
 ```
 
-Monorepo, every component listed:
+Monorepo:
 
 ```
 frontend: v1.0.11  2026-12-24 16:57
 backend: v2.0.9  2026-12-24 16:57
-mcp-server: v1.0.1  2026-12-24 16:50
 ```
 
-Below the block, say in one line which components were bumped this time. On first-time setup, also say which files were changed.
+Below the block, say in one line which component was bumped this time. On first-time setup, also say which files were changed, including the backend's new `GET /api/v1/version` route.

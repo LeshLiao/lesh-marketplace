@@ -138,6 +138,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.14.1** (2026-12-24): `proj-version-update`: when the backend version call fails or times out, the tooltip now shows `backend: v - . - . -` instead of keeping the stored value.
 - **1.14.0** (2026-12-24): `proj-version-update` in a monorepo now versions only the web component and the backend. The backend gets a `version.json` and a `GET /api/v1/version` route, and the tooltip fetches the live backend version when first opened. Other folders are no longer versioned.
 - **1.13.0** (2026-12-24): `proj-version-update` now supports monorepos: one version and last-updated time per component folder, all listed in the badge tooltip, and only the components whose code changed are bumped. The report now uses the same `<name>: <version>  <time>` form as the tooltip.
 - **1.12.0** (2026-12-24): added `proj-version-update` skill: puts a version badge with a hidden last-updated tooltip next to a web project's homepage title, adds a version rule to the project's `CLAUDE.md`, and bumps the version on later runs.

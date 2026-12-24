@@ -1,6 +1,6 @@
 ---
 name: proj-version-update
-version: 1.2.0
+version: 1.2.1
 description: Keep a visible version number and a hidden last-updated time on the homepage of a web project, and install a standing rule so the version is bumped whenever the code changes. In a monorepo it tracks two versions, the web component and the backend, gives the backend a version API, and shows both in the bubble. First run sets the project up; later runs bump the version. Invoke with /proj-version-update [component] [version], e.g. /proj-version-update v2.0.0 or /proj-version-update backend v2.0.0.
 triggers:
   - proj version update
@@ -148,10 +148,10 @@ Make sure the file ships with the service (included in the build output, Docker 
 
 ### 3d. Monorepo only: show the live backend version in the bubble
 
-The backend line written in `data-updated` is the fallback. When the bubble is first opened, the page asks the backend for its real version and replaces that line.
+The backend line written in `data-updated` is what the bubble shows until the backend answers. When the bubble is first opened, the page asks the backend for its real version and replaces that line.
 
 - Build the URL from the web component's existing API base URL configuration; do not hard-code a host.
-- If the call fails, times out, or returns something unexpected, keep the static line. Never show an error in the bubble.
+- If the call fails, times out (3 seconds), or returns something unexpected, replace the backend line with `backend: v - . - . -` (no time), so it is clear the backend could not be reached. Never show an error message in the bubble.
 
 Reference implementation, to adapt to the project's stack (`backend` is the backend's folder name, and the fetch URL must use the project's API base URL):
 
@@ -159,18 +159,23 @@ Reference implementation, to adapt to the project's stack (`backend` is the back
 <script>
   const badge = document.getElementById('proj-version');
   let loaded = false;
+  function setBackendLine(text) {
+    badge.dataset.updated = badge.dataset.updated.split('\n')
+      .map(line => line.startsWith('backend:') ? `backend: ${text}` : line)
+      .join('\n');
+  }
   async function loadBackendVersion() {
     if (loaded) return;
     loaded = true;
     try {
       const res = await fetch('/api/v1/version', { signal: AbortSignal.timeout(3000) });
-      if (!res.ok) return;
+      if (!res.ok) throw new Error();
       const v = await res.json();
-      if (!v.version || !v.updated) return;
-      badge.dataset.updated = badge.dataset.updated.split('\n')
-        .map(line => line.startsWith('backend:') ? `backend: ${v.version}  ${v.updated}` : line)
-        .join('\n');
-    } catch {}
+      if (!v.version || !v.updated) throw new Error();
+      setBackendLine(`${v.version}  ${v.updated}`);
+    } catch {
+      setBackendLine('v - . - . -');
+    }
   }
   ['mouseenter', 'focus', 'click'].forEach(ev => badge.addEventListener(ev, loadBackendVersion));
 </script>

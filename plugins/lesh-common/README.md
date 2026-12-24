@@ -25,6 +25,7 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 | `/lesh-common:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
 | `/lesh-common:update-lesh-installed-plugins` | Refreshes all marketplaces and updates every installed plugin to its latest version, then reminds you to type `/reload-plugins`. Slash-command only. |
 | `/lesh-common:lesh-plugin-doctor [plugin \| all]` | Checks that the installed `lesh-marketplace` plugins are fully set up: API keys and tokens set, MCP servers connected and logged in, other README setup steps done. Shows a multi-select popup menu if no plugin is named. Read-only; never prints key values. |
+| `/lesh-common:proj-version-update [version]` | Keeps a small version badge next to a web project's homepage title, with the last-updated time shown in a tooltip. First run adds the badge and a version rule to `CLAUDE.md`; later runs bump the last number (or set the version you name). |
 | `/lesh-common:taichung-weather-call-agent` | Manually runs the `taichung-weather` agent in a forked context. Slash-command only; the model never auto-invokes it. |
 
 ### Agent
@@ -58,6 +59,7 @@ lesh-common/
 │   ├── git-simple-commit/SKILL.md
 │   ├── note-to-heptabase/SKILL.md
 │   ├── lesh-plugin-doctor/SKILL.md
+│   ├── proj-version-update/SKILL.md
 │   ├── taichung-weather-call-agent/SKILL.md
 │   └── update-lesh-installed-plugins/SKILL.md
 └── README.md
@@ -136,6 +138,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.12.0** (2026-12-24): added `proj-version-update` skill: puts a version badge with a hidden last-updated tooltip next to a web project's homepage title, adds a version rule to the project's `CLAUDE.md`, and bumps the version on later runs.
 - **1.11.2** (2026-12-13): `lesh-plugin-doctor` now checks and lists only plugins from `lesh-marketplace`; plugins from other sources are ignored.
 - **1.11.1** (2026-12-13): `lesh-plugin-doctor` menu is now multi-select, so several plugins can be checked in one run; fixed the plugin root variable being expanded inside the skill text.
 - **1.11.0** (2026-12-13): added `lesh-plugin-doctor` skill: checks that installed plugins have their API keys, tokens and MCP logins set up, and says how to fix what is missing. Asks which plugin with a popup menu if not specified.

@@ -25,7 +25,7 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 | `/lesh-common:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
 | `/lesh-common:update-lesh-installed-plugins` | Refreshes all marketplaces and updates every installed plugin to its latest version, then reminds you to type `/reload-plugins`. Slash-command only. |
 | `/lesh-common:lesh-plugin-doctor [plugin \| all]` | Checks that the installed `lesh-marketplace` plugins are fully set up: API keys and tokens set, MCP servers connected and logged in, other README setup steps done. Shows a multi-select popup menu if no plugin is named. Read-only; never prints key values. |
-| `/lesh-common:proj-version-update [version]` | Keeps a small version badge next to a web project's homepage title, with the last-updated time shown in a tooltip. First run adds the badge and a version rule to `CLAUDE.md`; later runs bump the last number (or set the version you name). |
+| `/lesh-common:proj-version-update [component] [version]` | Keeps a small version badge next to a web project's homepage title, with the last-updated time shown in a tooltip. In a monorepo it tracks one version per component folder and lists them all in the tooltip. First run adds the badge and a version rule to `CLAUDE.md`; later runs bump the last number (or set the version you name). |
 | `/lesh-common:taichung-weather-call-agent` | Manually runs the `taichung-weather` agent in a forked context. Slash-command only; the model never auto-invokes it. |
 
 ### Agent
@@ -138,6 +138,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.13.0** (2026-12-24): `proj-version-update` now supports monorepos: one version and last-updated time per component folder, all listed in the badge tooltip, and only the components whose code changed are bumped. The report now uses the same `<name>: <version>  <time>` form as the tooltip.
 - **1.12.0** (2026-12-24): added `proj-version-update` skill: puts a version badge with a hidden last-updated tooltip next to a web project's homepage title, adds a version rule to the project's `CLAUDE.md`, and bumps the version on later runs.
 - **1.11.2** (2026-12-13): `lesh-plugin-doctor` now checks and lists only plugins from `lesh-marketplace`; plugins from other sources are ignored.
 - **1.11.1** (2026-12-13): `lesh-plugin-doctor` menu is now multi-select, so several plugins can be checked in one run; fixed the plugin root variable being expanded inside the skill text.

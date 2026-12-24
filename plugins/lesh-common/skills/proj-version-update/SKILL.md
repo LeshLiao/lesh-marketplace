@@ -1,6 +1,6 @@
 ---
 name: proj-version-update
-version: 1.2.1
+version: 1.2.2
 description: Keep a visible version number and a hidden last-updated time on the homepage of a web project, and install a standing rule so the version is bumped whenever the code changes. In a monorepo it tracks two versions, the web component and the backend, gives the backend a version API, and shows both in the bubble. First run sets the project up; later runs bump the version. Invoke with /proj-version-update [component] [version], e.g. /proj-version-update v2.0.0 or /proj-version-update backend v2.0.0.
 triggers:
   - proj version update
@@ -93,7 +93,8 @@ Insert the badge immediately to the right of the title text:
 
 - **Text**: the version of the web project (in a monorepo, the web component's version only), e.g. `v1.0.11`.
 - **Starting version**, per component: the one the user gives; otherwise the `version` in that component's manifest (`package.json` etc.) if there is one, prefixed with `v`; otherwise `v1.0.0`.
-- **Style**: `font-size: 11px`, gray (e.g. `#999`), normal weight, a small left margin, aligned to the title's text baseline so the bottoms of the letters line up.
+- **Gap**: exactly two spaces between the title text and the badge, at the title's own font size, so the badge does not sit too close to the title. Write them as two non-breaking spaces (`&nbsp;&nbsp;` in HTML, `{'\u00A0\u00A0'}` in JSX), because ordinary spaces collapse into one. Do not add a left margin on top of them.
+- **Style**: `font-size: 11px`, gray (e.g. `#999`), normal weight, aligned to the title's text baseline so the bottoms of the letters line up.
 - **Visibility**: the version is always visible. The bubble (tooltip) is hidden and appears above the badge on hover, on keyboard focus, and on click or tap (click toggles it, so it works on touch screens).
 - **Time format**: `YYYY-MM-DD HH:mm` in the local time of the machine doing the update, e.g. `2026-12-24 16:57`. Get it from the system clock (`date "+%Y-%m-%d %H:%M"`); never guess it.
 
@@ -112,11 +113,11 @@ Reference implementation for plain HTML (monorepo shown; a single project has ju
 Lines are separated by a real line break: write `&#10;` in an HTML attribute, and `\n` inside a JSX or template string. Keep `white-space: pre` so the two spaces and the line break are shown as written.
 
 ```html
-<h1>My Site <span id="proj-version" tabindex="0"
+<h1>My Site&nbsp;&nbsp;<span id="proj-version" tabindex="0"
   data-updated="frontend: v1.0.11  2026-12-24 16:57&#10;backend: v2.0.9  2026-12-24 16:57">v1.0.11</span></h1>
 
 <style>
-  #proj-version { position: relative; margin-left: 6px; font-size: 11px; font-weight: normal;
+  #proj-version { position: relative; font-size: 11px; font-weight: normal;
     color: #999; vertical-align: baseline; cursor: pointer; }
   #proj-version::after { content: attr(data-updated); position: absolute; left: 0; bottom: 100%;
     margin-bottom: 4px; padding: 4px 8px; border-radius: 4px; background: #333; color: #fff;
@@ -130,7 +131,7 @@ Lines are separated by a real line break: write `&#10;` in an HTML attribute, an
 </script>
 ```
 
-If the title uses flex layout, use `align-items: baseline` on the container instead of `vertical-align`. If the bubble would be cut off at the top of the page, show it below the badge instead (`top: 100%` and `margin-top` in place of `bottom` and `margin-bottom`).
+If the title uses flex layout, use `align-items: baseline` on the container instead of `vertical-align`. Spaces between flex items are dropped, so there make the gap with `margin-left: 0.5em` on a wrapper that has the title's font size (about the width of two spaces). If the bubble would be cut off at the top of the page, show it below the badge instead (`top: 100%` and `margin-top` in place of `bottom` and `margin-bottom`).
 
 ### 3c. Monorepo only: version file and version API for the backend
 
@@ -194,7 +195,7 @@ After first-time setup the badge already shows the starting versions and the cur
 5. Write the new values everywhere they are stored:
    - Web project or web component: the badge text and its line (or the time) in `data-updated`.
    - Backend: its `version.json` and its line in `data-updated`.
-6. If `data-updated` has lines in an older format (time in parentheses) rewrite them to the current format, and remove lines for folders that are not versioned. Change nothing else on the page.
+6. If `data-updated` has lines in an older format (time in parentheses) rewrite them to the current format, and remove lines for folders that are not versioned. If the gap between the title and the badge is not the two spaces described in step 3b (for example a single space with a small left margin), change it to two spaces. Change nothing else on the page.
 
 ## 5. Report
 

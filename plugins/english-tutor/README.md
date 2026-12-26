@@ -1,6 +1,6 @@
 # english-tutor
 
-Claude Code plugin for the [english-tutor](https://github.com/LeshLiao/english-tutor) project. Bundles the skills that check English sentences and record mistakes through the `english-practice` MCP server.
+Claude Code plugin for the english-tutor project. Bundles the skills that check English sentences and record mistakes through the `english-practice` MCP server.
 
 Since 1.2.0 the plugin is self-contained: it ships the `english-practice` MCP connection (`.mcp.json`, Streamable HTTP to the Lightsail deployment) and the `UserPromptSubmit` hook, so every project on every machine gets the same behaviour. The server and backend code live in the english-tutor repo.
 

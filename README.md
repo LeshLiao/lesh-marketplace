@@ -4,7 +4,7 @@ Plugins:
 
 | Plugin | Current version |
 |---|---|
-| lesh-common | **1.14.2** |
+| lesh-common | **1.15.0** |
 | english-tutor | **1.3.0** |
 
 ## Install plugin

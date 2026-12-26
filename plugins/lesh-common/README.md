@@ -20,6 +20,7 @@ Restart Claude Code afterwards. Plugins and skills load at session start.
 
 | Command | What it does |
 |---|---|
+| `/lesh-common:app-navigation-graph [project path]` | Analyzes an app codebase (any platform) and writes `docs/navigation/APP_NAVIGATION_MAP.md` (Mermaid navigation flowchart) and `APP_NAVIGATION_DETAILS.md` (screen inventory, every edge with file references, conditional routes, unresolved paths). Read-only; never edits app source. |
 | `/lesh-common:create-github-issue <problem>` | Investigates the problem in the codebase first (root cause + solution), then creates a concise GitHub issue. Asks which repo via popup menu if not specified. |
 | `/lesh-common:git-simple-commit` | Reads the git diff and commits with a simple English message: one line for small changes, up to three lines for larger ones. |
 | `/lesh-common:note-to-heptabase <memo>` | Writes the memo as a Heptabase card, places it on the "Note" whiteboard, applies every existing tag that fits, and embeds a relevant image (found online or supplied by the user) self-hosted in `LeshLiao/heptabase-assets` with a source caption. |
@@ -55,6 +56,7 @@ lesh-common/
 ├── .mcp.json                    # heptabase + context7 + github MCP servers
 ├── agents/taichung-weather.md
 ├── skills/
+│   ├── app-navigation-graph/SKILL.md
 │   ├── create-github-issue/SKILL.md
 │   ├── git-simple-commit/SKILL.md
 │   ├── note-to-heptabase/SKILL.md
@@ -138,6 +140,7 @@ The git repository is the **marketplace root** (`~/sourceCode/marketplace/lesh-m
 
 ## Changelog
 
+- **1.15.0** (2026-12-26): added `app-navigation-graph` skill: analyzes an app codebase and generates a Mermaid navigation graph plus a screen/edge inventory with source references (`docs/navigation/`).
 - **1.14.2** (2026-12-24): `proj-version-update`: the badge now sits two spaces after the homepage title instead of one space plus a small margin, which was too close.
 - **1.14.1** (2026-12-24): `proj-version-update`: when the backend version call fails or times out, the tooltip now shows `backend: v - . - . -` instead of keeping the stored value.
 - **1.14.0** (2026-12-24): `proj-version-update` in a monorepo now versions only the web component and the backend. The backend gets a `version.json` and a `GET /api/v1/version` route, and the tooltip fetches the live backend version when first opened. Other folders are no longer versioned.
